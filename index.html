@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Resty</title>
+<meta name="claude:search" content="A small private love-note page for a partner, set under a starry night sky with a gold crescent moon. It starts behind a small puzzle of three personal questions and then a gold date padlock, then a short letter, a days-together counter, a glowing timeline, open-when envelopes and a song card, then a tall Scorpius (Scorpio zodiac) constellation drawn as a scorpion, where five glowing stars can be tapped to reveal a polaroid-style photo and message, lighting the constellation line by line until the whole scorpion glows and a final message appears. Looks like a quiet anniversary card inspired by Van Gogh's blue-and-gold night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Figtree:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+<div id="gate" role="dialog" aria-label="A little puzzle"><div class="gate-box in" id="gbox"></div></div>
+<main class="site-shell">
+  <header class="masthead" id="home">
+    <p class="eyebrow">A little corner of our universe</p>
+    <h1 id="to"></h1>
+    <p class="from" id="from"></p>
+  </header>
+
+  <nav class="site-nav" aria-label="On this page">
+    <a href="#letter">A note</a>
+    <a href="#story">Our story</a>
+    <a href="#open-when">Open when</a>
+    <a href="#song-section">Our song</a>
+    <a href="#constellation">In the stars</a>
+    <a href="#photos">Photos</a>
+  </nav>
+
+  <div class="intro-grid">
+    <section class="letter-card" aria-label="A letter">
+      <p class="eyebrow">From the heart</p>
+      <section class="letter" id="letter"></section>
+    </section>
+    <section class="counter-card counter" aria-label="Days together">
+      <p class="num" id="cnum"></p>
+      <p class="ctext" id="ctext"></p>
+      <p class="eyebrow counter-caption">And still counting</p>
+      <span class="counter-star" aria-hidden="true">✦</span>
+    </section>
+  </div>
+
+  <div class="story-grid">
+    <section class="content-card story-card" id="story">
+      <div class="section-heading"><p class="eyebrow">The chapters so far</p><h2>Our story so far</h2></div>
+      <ol class="tl" id="tl"></ol>
+    </section>
+    <section class="content-card envelope-card" id="open-when">
+      <div class="section-heading"><p class="eyebrow">For any kind of day</p><h2>Open when…</h2></div>
+      <div class="env" id="env"></div>
+    </section>
+  </div>
+
+  <dialog class="letter-dialog" id="envelope-dialog" aria-labelledby="envelope-dialog-title">
+    <article class="letter-dialog-card">
+      <button class="letter-dialog-close" id="envelope-dialog-close" type="button" aria-label="Close letter">×</button>
+      <p class="eyebrow">A little note for you</p>
+      <h2 id="envelope-dialog-title"></h2>
+      <p class="letter-dialog-note" id="envelope-dialog-note"></p>
+      <div class="letter-media" id="envelope-dialog-media"></div>
+    </article>
+  </dialog>
+
+  <div class="feature-grid">
+    <section class="content-card song-card" id="song-section">
+      <div class="section-heading"><p class="eyebrow">A little soundtrack</p><h2>Songs that sound like you</h2></div>
+      <div class="song-stack" id="songs"></div>
+    </section>
+    <section class="content-card constellation-card" id="constellation">
+      <div class="section-heading"><p class="eyebrow">A map of the things I love</p><h2>A few reasons, written in the sky</h2></div>
+      <p class="hint">Scorpio, in stars. Tap the five glowing ones.</p>
+      <div class="sky" id="sky">
+        <svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true" id="lines"></svg>
+      </div>
+    </section>
+  </div>
+
+  <section class="content-card photo-card" id="photos">
+    <div class="section-heading"><p class="eyebrow">Little moments, kept close</p><h2>Frames of us</h2></div>
+    <p class="hint">Swipe through the roll.</p>
+    <div class="reel">
+      <div class="film" id="film" tabindex="0" role="region" aria-label="Photo roll"></div>
+      <div class="rbtns"><button type="button" class="rbtn" id="rprev" aria-label="Previous photo">◀</button><button type="button" class="rbtn" id="rnext" aria-label="Next photo">▶</button></div>
+    </div>
+  </section>
+
+  <footer class="end" id="end">
+    <h2 class="finale" id="finale"></h2>
+    <p class="close" id="closing"></p>
+    <p class="sign" id="sign"></p>
+  </footer>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
